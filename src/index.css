@@ -172,3 +172,8 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .project-dialog[open], .project-dialog[open]::backdrop { animation: none; }
 }
+
+/* Keep project cards compact while preserving each image’s native landscape or portrait format. */
+.project-stage { width: min(100%, 880px); margin-inline: auto; }
+.project-card-visual img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.project-card-visual-portrait img { max-height: 100%; }

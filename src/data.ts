@@ -38,7 +38,7 @@ export const marqueeImages = [
 
 export const services = [
   { name: 'WEB & B2B SERVICES', description: { ru: 'Разработка веб-сайтов, B2B-сервисов и сложных цифровых платформ под задачи бизнеса.', en: 'Custom websites, B2B platforms, and digital services built for business growth.' } },
-  { name: 'GAME DEV & INTERACTIVE 3D', description: { ru: 'Создание 2D/3D игр для WebGL, браузерных площадок и мобильных устройств.', en: '2D/3D game development for WebGL, browsers, and mobile platforms.' } },
+  { name: 'GAME DEV & INTERACTIVE 3D', description: { ru: 'Создание 2D/3D игр для WebGL, браузерных площадок и Android.', en: '2D/3D game development for WebGL, browsers, and Android.' } },
   { name: 'TELEGRAM BOTS & AUTOMATION', description: { ru: 'Разработка ботов, автоматизированных систем, парсеров и скриптов взаимодействия.', en: 'High-load Telegram bots, custom scrapers, and workflow automation scripts.' } },
   { name: 'UI/UX & PRODUCT DESIGN', description: { ru: 'Проектирование понятных интерфейсов и визуального стиля, удерживающего пользователей.', en: 'User-centric UI/UX design and visual identities built for high engagement.' } },
   { name: 'FULL-CYCLE PRODUCT MANAGEMENT', description: { ru: 'Полный цикл: от идеи и архитектуры до быстрой сборки MVP, тестов и вывода в продакшн.', en: 'End-to-end management: from raw concept to rapid MVP launch and deployment.' } },
@@ -131,8 +131,8 @@ export const projects: Project[] = [
     name: { ru: 'Bubble Guys', en: 'Bubble Guys' },
     category: '3D Game / Godot',
     summary: { ru: 'Яркая 3D-игра с раундами на аренах, костюмами и королевской битвой.', en: 'A colorful 3D game with arena rounds, costumes and battle royale modes.' },
-    description: { ru: 'Bubble Guys — игра с сериями раундов и соперниками-ботами. Несколько форматов матчей, разнообразные арены, образы персонажа, награды и прогрессия. Галерея показывает планшетную версию.', en: 'Bubble Guys is a round-based game against AI opponents, with multiple match formats, varied arenas, character outfits, rewards and progression. The gallery shows the tablet version.' },
-    stack: 'Godot, GDScript, Blender, WebGL.', images: newImages('bubble-guys', 7), previewImage: image('new/bubble-guys/01.webp'),
+    description: { ru: 'Bubble Guys — игра с сериями раундов и соперниками-ботами. Несколько форматов матчей, разнообразные арены, образы персонажа, награды и прогрессия. В галерее — игровой процесс и актуальное меню.', en: 'Bubble Guys is a round-based game against AI opponents, with multiple match formats, varied arenas, character outfits, rewards and progression. The gallery features gameplay and the current menu.' },
+    stack: 'Godot, GDScript, Blender, WebGL, Android.', images: [...newImages('bubble-guys', 6), image('new/bubble-guys/menu-rustore.png')], previewImage: image('new/bubble-guys/01.webp'),
   },
   {
     id: 'break-and-steal-egg', url: 'https://playgama.com/game/break-steal-egg-rush',
@@ -143,7 +143,7 @@ export const projects: Project[] = [
     stack: 'Godot, GDScript, Blender, WebGL.', images: newImages('break-and-steal-egg', 10), previewImage: image('new/break-and-steal-egg/01.webp'),
   },
   {
-    id: 'apple-side', name: { ru: 'Apple Side', en: 'Apple Side' }, category: 'E-commerce / Web Service',
+    id: 'apple-side', name: { ru: 'Веб-сайт Apple', en: 'Apple Website' }, category: 'E-commerce / Web Service',
     summary: { ru: 'Интернет-магазин техники с каталогом, оформлением заказов и точками самовывоза.', en: 'An online technology store with a catalog, orders and pickup locations.' },
     description: { ru: 'Веб-магазин с каталогом товаров и вариантами комплектации, оформлением заявок, самовывозом и административной панелью для управления товарами и заказами.', en: 'An online storefront with a product catalog, configuration options, order requests, pickup locations and an administration panel for products and orders.' },
     stack: 'React, TypeScript, Cloudflare D1, R2.', images: newImages('apple-side', 3), previewImage: image('new/apple-side/02.webp'),
@@ -167,7 +167,7 @@ export const projects: Project[] = [
     stack: 'Godot, GDScript, WebGL, Blender.', images: newImages('stormwars', 11), previewImage: image('new/stormwars/01.webp'),
   },
   {
-    id: 'ponyta', name: { ru: 'Понято — Ponyta', en: 'Ponyta' }, category: 'Education / Web Service',
+    id: 'ponyta', name: { ru: 'Понято', en: 'Понято' }, category: 'Education / Web Service',
     summary: { ru: 'Сервис для изучения английского и подготовки к Duolingo English Test.', en: 'A service for learning English and practicing for the Duolingo English Test.' },
     description: { ru: 'Русскоязычный курс английского от Pre-A1 до C2 с практикой чтения, словарём и тренажёрами для Duolingo English Test.', en: 'A Russian-language English course from Pre-A1 to C2, with reading practice, vocabulary and exercises for the Duolingo English Test.' },
     stack: 'Web, education, interactive exercises.', images: newImages('ponyato', 4), previewImage: image('new/ponyato/01.webp'),
@@ -224,4 +224,7 @@ export const projects: Project[] = [
     images: projectImageSets[5],
     previewImage: image('maxkino1.png'),
   },
-];
+].sort((a, b) => {
+  const order = ['bubble-guys', 'eat-jelly', 'break-and-steal-egg', 'flower-garden', 'apple-side', 'stormwars', 'ponyta', 'school-horror', 'wxoao-browser', 'max-movie-universe', 'cute-cats-merge', 'phone-clicker', 'stranger-things-cinema'];
+  return order.indexOf(a.id) - order.indexOf(b.id);
+});

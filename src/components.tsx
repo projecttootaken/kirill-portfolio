@@ -113,7 +113,7 @@ export function ContactDialog({ open, onClose }: { open: boolean; onClose: () =>
   const dialog = useRef<HTMLDialogElement>(null);
   const [copied, setCopied] = useState(false);
   const reduced = useReducedMotion();
-  const email = 'thekarchicyt@gmail.com';
+  const email = 'projecttootaken@gmail.com';
   useEffect(() => {
     const element = dialog.current;
     if (!element) return;
@@ -132,5 +132,5 @@ export function ContactDialog({ open, onClose }: { open: boolean; onClose: () =>
     return () => window.clearTimeout(timer);
   }, [open, reduced]);
   const copy = async () => { await navigator.clipboard.writeText(email!); setCopied(true); setTimeout(() => setCopied(false), 2000); };
-  return <dialog ref={dialog} className="dialog contact-dialog" onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => { if (event.target === event.currentTarget) onClose(); }} aria-labelledby="contact-title"><div className="mb-8 flex items-center justify-between gap-8"><h2 id="contact-title" className="text-3xl font-semibold uppercase">{t.contactTitle}</h2><button aria-label={t.closeContact} onClick={onClose} className="rounded-full p-2 transition-colors hover:bg-white/10"><X /></button></div><p className="mb-8 text-lg font-light">{t.contactDescription}</p><a href={`mailto:${email}`} className="contact-button inline-flex items-center gap-3 rounded-full px-5 py-4 text-sm font-medium sm:px-8 sm:text-base"><Mail size={20} />{email}</a><a href="https://t.me/wxoao" target="_blank" rel="noreferrer" className="mt-4 flex w-fit items-center gap-3 rounded-full border border-[#D7E2EA]/50 px-8 py-4 transition-colors hover:bg-white/10"><Send size={20} />Telegram · @wxoao</a><button onClick={copy} className="mt-6 flex items-center gap-2 text-sm text-[#D7E2EA]/70">{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? t.emailCopied : t.copyEmail}</button></dialog>;
+  return <dialog ref={dialog} className="dialog contact-dialog" onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => { if (event.target === event.currentTarget) onClose(); }} aria-labelledby="contact-title"><div className="mb-8 flex items-center justify-between gap-8"><h2 id="contact-title" className="text-3xl font-semibold uppercase">{t.contactTitle}</h2><button aria-label={t.closeContact} onClick={onClose} className="rounded-full p-2 transition-colors hover:bg-white/10"><X /></button></div><p className="mb-8 text-lg font-light">{t.contactDescription}</p><a href={`mailto:${email}`} className="contact-button inline-flex items-center gap-3 rounded-full px-5 py-4 text-sm font-medium sm:px-8 sm:text-base"><Mail size={20} />{email}</a><a href="https://t.me/tootaken" target="_blank" rel="noreferrer" className="mt-4 flex w-fit items-center gap-3 rounded-full border border-[#D7E2EA]/50 px-8 py-4 transition-colors hover:bg-white/10"><Send size={20} />Telegram · @tootaken</a><button onClick={copy} className="mt-6 flex items-center gap-2 text-sm text-[#D7E2EA]/70">{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? t.emailCopied : t.copyEmail}</button></dialog>;
 }
