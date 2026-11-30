@@ -26,11 +26,11 @@ function SiteFooter({ onContact }: { onContact: () => void }) {
   return <footer className="site-footer border-t border-[#D7E2EA]/10 bg-[#0C0C0C] px-5 pt-12 text-sm text-[#D7E2EA]/55 sm:px-8 md:px-10 md:pt-16">
     <div className="mx-auto max-w-[1600px]">
       <div className="grid gap-10 pb-10 sm:grid-cols-3 sm:gap-8 md:pb-14">
-        <div><a href="#top" className="inline-flex min-h-11 items-center text-2xl font-semibold tracking-tight text-[#D7E2EA]">ToTaken<span className="text-[#A66AD4]">.</span></a><p className="mt-2 max-w-[240px] text-xs leading-relaxed tracking-wide">Product Creator &amp;<br />Full-Stack Developer</p></div>
+        <div><a href="#top" className="inline-flex min-h-11 items-center text-2xl font-semibold tracking-tight text-[#D7E2EA]">tootaken<span className="text-[#A66AD4]">.</span></a><p className="mt-2 max-w-[240px] text-xs leading-relaxed tracking-wide">Product Creator &amp;<br />Full-Stack Developer</p></div>
         <div><h2 className="mb-3 text-xs uppercase tracking-[.15em] text-[#D7E2EA]/40">{t.contact}</h2><div className="flex flex-col items-start"><a href="mailto:projecttootaken@gmail.com" className="footer-link">projecttootaken@gmail.com</a><a href="https://t.me/tootaken" target="_blank" rel="noreferrer" className="footer-link">Telegram · @tootaken</a></div></div>
         <nav aria-label={t.footerNavigation}><h2 className="mb-3 text-xs uppercase tracking-[.15em] text-[#D7E2EA]/40">{t.footerNavigation}</h2><div className="flex flex-col items-start">{[[t.navAbout, '#about'], [t.services, '#services'], [t.navProjects, '#projects']].map(([label, href]) => <a key={href} href={href} className="footer-link">{label}</a>)}<button type="button" onClick={onContact} className="footer-link">{t.navContact}</button></div></nav>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-[#D7E2EA]/10 py-6 text-xs"><p>Powered by <a href="#top" className="text-[#D7E2EA]/75 transition-colors hover:text-[#D7E2EA]">ToTaken</a></p><LanguageToggle /></div>
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-[#D7E2EA]/10 py-6 text-xs"><p>Powered by <a href="#top" className="text-[#D7E2EA]/75 transition-colors hover:text-[#D7E2EA]">tootaken</a></p><LanguageToggle /></div>
     </div>
   </footer>;
 }

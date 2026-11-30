@@ -1,4 +1,4 @@
-# Kirill (wxoao) — Product Creator & Full-Stack Developer
+# Kirill (tootaken) — Product Creator & Full-Stack Developer
 
 Portfolio site built with React, TypeScript, Vite, Tailwind CSS, Framer Motion and Lucide React.
 
